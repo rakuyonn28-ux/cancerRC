@@ -119,18 +119,31 @@ A PR curve's no-skill baseline equals the prevalence of that class in the test s
 
 ## Reference evaluation of the original full-matrix model
 
-This section is reserved for the earlier full-matrix model evaluation.
-It is not identical to the full-data refit used in `predict_main()`.
+The 8/2fit multinomial model was fitted on 641 development samples and evaluated on 160 held-out samples.
+It is separate from the full-data refit used in `predict_main()`.
+The frozen model MD5 is `6624100ec44da498fdad0572e7224a2f`.
 
 | Metric | Value |
 |:---|:---|
-| AUROC | To be added from the original full-matrix model evaluation |
-| AUPRC | To be added from the original full-matrix model evaluation |
-| Accuracy | To be added from the original full-matrix model evaluation |
-| Balanced accuracy | To be added from the original full-matrix model evaluation |
-| Test size | To be confirmed from the evaluation record |
-| Aggregate ROC figure | To be added |
-| Aggregate precision-recall figure | To be added |
+| AUROC | 1.0000 |
+| AUPRC (AP) | 1.0000 |
+| Accuracy | 1.0000 (160/160) |
+| Balanced accuracy | 1.0000 |
+| Test size | 160 |
+| Class-specific ROC figure | [ROC curves](man/figures/main_test_roc.png) |
+| Class-specific precision-recall figure | [PRC curves](man/figures/main_test_prc.png) |
+| Confusion matrix | [Held-out confusion matrix](man/figures/main_test_confusion_matrix.png) |
+
+All five class recalls, OvR AUROCs and AUPRCs were 1.0000.
+The confusion matrix was diagonal.
+Class support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27.
+The split seed was `20261017`.
+
+![Full-matrix one-vs-rest ROC curves](man/figures/main_test_roc.png)
+
+![Full-matrix one-vs-rest precision-recall curves](man/figures/main_test_prc.png)
+
+![Full-matrix held-out confusion matrix](man/figures/main_test_confusion_matrix.png)
 
 ## Limitations
 
