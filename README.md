@@ -199,7 +199,7 @@ on 163 samples. Cell values are rounded; no uncertainty intervals or
 statistical tests are shown.
 
 <figure>
-<img src="man/figures/main_test_roc.png" width="664"
+<img src="man/figures/main_test_roc.png" width="1800"
 alt="Full-matrix one-vs-rest ROC curves" />
 <figcaption aria-hidden="true">Full-matrix one-vs-rest ROC
 curves</figcaption>
@@ -225,7 +225,7 @@ precision. AUPRC (AP) was 1.0000 for every class. No uncertainty
 intervals or statistical tests are shown.
 
 <figure>
-<img src="man/figures/main_test_confusion_matrix.png" width="403"
+<img src="man/figures/main_test_confusion_matrix.png" width="1800"
 alt="Full-matrix held-out confusion matrix" />
 <figcaption aria-hidden="true">Full-matrix held-out confusion
 matrix</figcaption>
