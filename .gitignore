@@ -1,3 +1,9 @@
 .Rproj.user
 .Rhistory
 .RData
+
+# Local credentials: never commit these
+.Renviron
+.Renviron.*
+.env
+.env.*
