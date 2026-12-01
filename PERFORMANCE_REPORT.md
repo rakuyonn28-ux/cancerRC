@@ -9,9 +9,15 @@ editor_options:
 ## Overview
 
 This report evaluates the models used by `cancerRC`.
-The Full-Matrix Multinomial Classifier used all 801 samples for its refit and has no independent test set yet.
-The 15-Feature Panel Classifier and the 50-Pathway-Score Classifier were evaluated on the fixed-seed stratified 80/20 split.
 
+The Full-Matrix Multinomial Classifier used in the `predict_main()` has no independent test set since its fitted on all the 801 samples.
+Its original model was fitted on 641 training samples and evaluated on 160 held-out samples.
+We list its performance here as reference.
+Its class support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27.
+The split seed was `20261017`.
+The other two classifiers use the fixed-seed stratified 80/20 fallback split.
+
+The 15-Feature Panel Classifier and the 50-Pathway-Score Classifier were evaluated on the fixed-seed stratified 80/20 split.
 The test set contains 163 samples.
 The class order is `BRCA`, `KIRC`, `COAD`, `LUAD`, and `PRAD`.
 The seed is `20261115`.
@@ -19,8 +25,8 @@ The seed is `20261115`.
 ## Summary
 
 | Model | Macro-F1 (primary) | Accuracy | Balanced accuracy | Macro AUROC (OvR) | Macro AUPRC (OvR; AP) | Test size |
-|:---|---:|---:|---:|---:|---:|---:|
-| Full-Matrix Multinomial Classifier | Not available | Not available | Not available | Not available | Not available | No independent test |
+|:----------|----------:|----------:|----------:|----------:|----------:|----------:|
+| Full-Matrix Multinomial Classifier (use original Full-Matrix Model as reference) | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 160 |
 | 15-Feature Panel Classifier | 0.9854 | 0.9877 | 0.9898 | 0.9996 | 0.9972 | 163 |
 | 50-Pathway-Score Classifier | 0.9853 | 0.9877 | 0.9895 | 0.9996 | 0.9974 | 163 |
 
@@ -119,31 +125,42 @@ A PR curve's no-skill baseline equals the prevalence of that class in the test s
 
 ## Reference evaluation of the original full-matrix model
 
-The 8/2fit multinomial model was fitted on 641 development samples and evaluated on 160 held-out samples.
-It is separate from the full-data refit used in `predict_main()`.
-The frozen model MD5 is `6624100ec44da498fdad0572e7224a2f`.
+The original full-matrix model was fitted on 641 development samples and evaluated on 160 held-out samples.
 
-| Metric | Value |
-|:---|:---|
-| AUROC | 1.0000 |
-| AUPRC (AP) | 1.0000 |
-| Accuracy | 1.0000 (160/160) |
-| Balanced accuracy | 1.0000 |
-| Test size | 160 |
-| Class-specific ROC figure | [ROC curves](man/figures/main_test_roc.png) |
-| Class-specific precision-recall figure | [PRC curves](man/figures/main_test_prc.png) |
-| Confusion matrix | [Held-out confusion matrix](man/figures/main_test_confusion_matrix.png) |
+| Metric            | Value            |
+|:------------------|:-----------------|
+| AUROC             | 1.0000           |
+| AUPRC (AP)        | 1.0000           |
+| Accuracy          | 1.0000 (160/160) |
+| Balanced accuracy | 1.0000           |
+| Test size         | 160              |
 
 All five class recalls, OvR AUROCs and AUPRCs were 1.0000.
 The confusion matrix was diagonal.
 Class support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27.
 The split seed was `20261017`.
 
-![Full-matrix one-vs-rest ROC curves](man/figures/main_test_roc.png)
+![Original Full-matrix One-vs-rest ROC curves.](man/figures/main_test_roc.png)
 
-![Full-matrix one-vs-rest precision-recall curves](man/figures/main_test_prc.png)
+**Original Full-matrix One-vs-rest ROC curves**.
+Class-specific ROC curves for the original multinomial classifier.
+The model was fitted on 641 development samples and evaluated on 160 held-out samples.
+AUROC was 1.0000 for every class.
+No uncertainty intervals or statistical tests are shown.
 
-![Full-matrix held-out confusion matrix](man/figures/main_test_confusion_matrix.png)
+![Original Full-matrix One-vs-rest precision–recall curves](man/figures/main_test_prc.png)
+
+**Original Full-matrix** **One-vs-rest precision–recall curves.** Class-specific precision–recall curves for the original multinomial classifier on 160 held-out samples.
+Curves use step-integrated average precision.
+AUPRC (AP) was 1.0000 for every class.
+No uncertainty intervals or statistical tests are shown.
+
+![Original Full-matrix held-out confusion matrix](man/figures/main_test_confusion_matrix.png)
+
+**Original Full-matrix held-out confusion matrix.** Confusion matrix for the original multinomial classifier on 160 held-out samples.
+Class support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27.
+The matrix was diagonal.
+No uncertainty intervals or statistical tests are shown.
 
 ## Limitations
 

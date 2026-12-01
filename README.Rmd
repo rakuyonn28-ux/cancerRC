@@ -186,39 +186,43 @@ the number of held-out samples per true class; each model was evaluated
 on 163 samples. Cell values are rounded; no uncertainty intervals or
 statistical tests are shown.
 
-### Reference Evaluation of the Original Full-Matrix Model
+![Original Full-matrix one-vs-rest ROC
+curves](man/figures/main_test_roc.png){alt="Full-matrix one-vs-rest ROC curves"
+width="664"}
 
-The 8/2fit multinomial model was fitted on 641 development samples and evaluated on 160 held-out samples.
-It is separate from the full-data refit used in `predict_main()`.
-The frozen model MD5 is `6624100ec44da498fdad0572e7224a2f`.
+**Original Full-matrix One-vs-rest ROC curves**. Class-specific ROC
+curves for the original multinomial classifier. The model was fitted on
+641 development samples and evaluated on 160 held-out samples. AUROC was
+1.0000 for every class. No uncertainty intervals or statistical tests
+are shown.
 
-| Metric | Value |
-|:-----------------------------------|:-----------------------------------|
-| AUROC | 1.0000 |
-| AUPRC (AP) | 1.0000 |
-| Accuracy | 1.0000 (160/160) |
-| Balanced accuracy | 1.0000 |
-| Test size | 160 |
-| Class-specific ROC figure | [ROC curves](man/figures/main_test_roc.png) |
-| Class-specific precision-recall figure | [PRC curves](man/figures/main_test_prc.png) |
-| Confusion matrix | [Held-out confusion matrix](man/figures/main_test_confusion_matrix.png) |
+![Original Full-matrix one-vs-rest precision-recall
+curves](man/figures/main_test_prc.png){alt="Full-matrix one-vs-rest precision-recall curves"}
 
-All five class recalls, OvR AUROCs and AUPRCs were 1.0000.
-The confusion matrix was diagonal.
-Class support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27.
-The split seed was `20261017`.
+**Original Full-matrix** **One-vs-rest precision–recall curves.**
+Class-specific precision–recall curves for the original multinomial
+classifier on 160 held-out samples. Curves use step-integrated average
+precision. AUPRC (AP) was 1.0000 for every class. No uncertainty
+intervals or statistical tests are shown.
 
-![Full-matrix one-vs-rest ROC curves](man/figures/main_test_roc.png)
+![original Full-matrix held-out confusion
+matrix](man/figures/main_test_confusion_matrix.png){alt="Full-matrix held-out confusion matrix"
+width="403"}
 
-![Full-matrix one-vs-rest precision-recall curves](man/figures/main_test_prc.png)
-
-![Full-matrix held-out confusion matrix](man/figures/main_test_confusion_matrix.png)
+**Original Full-matrix held-out confusion matrix.** Confusion matrix for
+the original multinomial classifier on 160 held-out samples. Class
+support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27. The matrix
+was diagonal. No uncertainty intervals or statistical tests are shown.
 
 ### Performance Summary
 
-The Full-Matrix Multinomial Classifier has no independent test set. The
-other two classifiers use the fixed-seed stratified 80/20 fallback
-split.
+The Full-Matrix Multinomial Classifier used in the `predict_main()` has
+no independent test set since its fitted on all the 801 samples. Its
+original model was fitted on 641 training samples and evaluated on 160
+held-out samples. We list its performance here as reference. Its class
+support was BRCA 60, COAD 16, KIRC 29, LUAD 28 and PRAD 27. The split
+seed was `20261017`. The other two classifiers use the fixed-seed
+stratified 80/20 fallback split.
 
 Macro-F1 is the primary metric because it weights the five classes
 equally when their sample counts differ. The test set contains 163
@@ -227,7 +231,7 @@ holdout split.
 
 | Model | Macro-F1 (primary) | Accuracy | Balanced accuracy | Macro AUROC | Macro AUPRC (AP) | Test size |
 |:----------|----------:|----------:|----------:|----------:|----------:|----------:|
-| Full-Matrix Multinomial Classifier | Not available | Not available | Not available | Not available | Not available | No independent test |
+| Full-Matrix Multinomial Classifier(use original Full-Matrix Model as reference) | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 160 |
 | 15-Feature Panel Classifier | 0.9854 | 0.9877 | 0.9898 | 0.9996 | 0.9972 | 163 |
 | 50-Pathway-Score Classifier | 0.9853 | 0.9877 | 0.9895 | 0.9996 | 0.9974 | 163 |
 
